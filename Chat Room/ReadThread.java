@@ -23,6 +23,11 @@ public class ReadThread extends Thread{
 		while(true){
 			try{
 				String response = reader.readLine();
+				if(response == null){
+					// Server closed the connection (or we sent "bye")
+					System.out.println("\nDisconnected from the server");
+					break;
+				}
 				System.out.println("\n" + response);
 
 				if(client.getUserName() != null){
