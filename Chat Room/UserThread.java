@@ -32,6 +32,10 @@ public class UserThread extends Thread{
 
 			do{
 				clientMessage = reader.readLine();
+				if(clientMessage == null){
+					// Client disconnected without sending "bye"
+					break;
+				}
 				serverMessage = "[" + userName + "]: " + clientMessage;
 				server.broadcast(serverMessage, this); 
 			}while(!clientMessage.equals("bye"));
