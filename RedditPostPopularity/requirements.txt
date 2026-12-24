@@ -1,0 +1,4 @@
+# The script uses the Selenium 3 / early 4 API (find_element_by_*, positional driver path),
+# which was removed in later Selenium releases.
+selenium>=3.141,<4.3
+matplotlib
