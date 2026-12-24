@@ -1,0 +1,7 @@
+numpy
+pandas
+pandas-datareader
+matplotlib
+scikit-learn
+tensorflow
+notebook
