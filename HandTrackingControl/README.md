@@ -31,7 +31,7 @@ python HandTrackingControl.py
 python HandTrackingMin.py
 ```
 
-A window titled "Image" opens with the camera feed. Neither script has a quit key yet: stop with `Ctrl+C` in the terminal.
+A window titled "Image" opens with the camera feed. Press `q` in the window to quit (or `Ctrl+C` in the terminal).
 
 ## Notes
 
