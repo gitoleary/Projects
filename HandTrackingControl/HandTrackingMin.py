@@ -19,6 +19,9 @@ cTime = 0
 
 while True:
     res, img = cap.read()
+    if not res:
+        print("Could not read from camera, exiting")
+        break
     imgRGB = cv2.cvtColor(img, cv2.COLOR_BGR2RGB) #convert to rgb for mphands function
     results = hands.process(imgRGB)
     #print(results.multi_hand_landmarks)
@@ -37,11 +40,15 @@ while True:
 
     #FPS Calculation
     cTime = time.time()
-    fps = 1/(cTime - pTime)
+    fps = 1/max(cTime - pTime, 1e-6)
     pTime = cTime
 
     #Display FPS
     cv2.putText(img, str(int(fps)),(10,70), cv2.FONT_HERSHEY_PLAIN, 3, (0,255,0), 3)
 
     cv2.imshow("Image", img)
-    cv2.waitKey(1)
+    if cv2.waitKey(1) & 0xFF == ord('q'): #Press q to quit
+        break
+
+cap.release()
+cv2.destroyAllWindows()
